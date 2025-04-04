@@ -43,30 +43,44 @@
 
 namespace logger {
 
+// Update the level names array
+const char* LevelNames[(int)Level::Count] = {
+    "Trace", "Debug", "Info", "Warning", "Error", "Silent", "Off"
+};
+
+// Ensure static_assert matches the number of levels
+static_assert((int)Level::Count == 7, "Update this switch");
+
 
 //------------------------------------------------------------------------------
 // Level
 
-static const char* kLevelStrings[(int)Level::Count] = {
-    "Trace", "Debug", "Info", "Warning", "Error", "Silent"
-};
-
 const char* LevelToString(Level level)
 {
-    static_assert((int)Level::Count == 6, "Update this switch");
-    LOGGER_DEBUG_ASSERT((int)level >= 0 && level < Level::Count);
-    return kLevelStrings[(int)level];
+    switch (level) {
+        case Level::Trace: return "Trace";
+        case Level::Debug: return "Debug";
+        case Level::Info: return "Info";
+        case Level::Warning: return "Warning";
+        case Level::Error: return "Error";
+        case Level::Silent: return "Silent";
+        case Level::Off: return "Off"; // Added handling for Level::Off
+        default: return "Unknown";
+    }
 }
-
-static const char kLevelChars[(int)Level::Count] = {
-    't', 'd', 'I', 'W', '!', '?'
-};
 
 char LevelToChar(Level level)
 {
-    static_assert((int)Level::Count == 6, "Update this switch");
-    LOGGER_DEBUG_ASSERT((int)level >= 0 && level < Level::Count);
-    return kLevelChars[(int)level];
+    switch (level) {
+        case Level::Trace: return 'T';
+        case Level::Debug: return 'D';
+        case Level::Info: return 'I';
+        case Level::Warning: return 'W';
+        case Level::Error: return 'E';
+        case Level::Silent: return 'S';
+        case Level::Off: return 'O'; // Added handling for Level::Off
+        default: return '?';
+    }
 }
 
 

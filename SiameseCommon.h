@@ -29,6 +29,11 @@
 
 #pragma once
 
+#ifndef SIAMESE_COMMON_H
+#define SIAMESE_COMMON_H
+
+#include <cstdint>
+
 /**
     This module provides core tools and constants used by the codec:
 
@@ -41,11 +46,11 @@
 #include "siamese.h"
 #include "SiameseTools.h"
 
-#include "PacketAllocator.h"
+#include "pktalloc.h" // Replace PacketAllocator.h with pktalloc.h
 #include "Logger.h"
 
 #include "gf256.h"
-static_assert(PKTALLOC_ALIGN_BYTES == GF256_ALIGN_BYTES, "headers are fighting");
+static_assert(pktalloc::PKTALLOC_ALIGN_BYTES == GF256_ALIGN_BYTES, "headers are fighting");
 
 #include <new>
 #include <vector>
@@ -59,6 +64,13 @@ static_assert(PKTALLOC_ALIGN_BYTES == GF256_ALIGN_BYTES, "headers are fighting")
 */
 
 namespace siamese {
+
+struct OriginalPacket {
+    struct {
+        const uint8_t* data;
+        unsigned length;
+    } Buffer;
+};
 
 
 //------------------------------------------------------------------------------
@@ -241,7 +253,7 @@ struct GrowingAlignedDataBuffer
         SIAMESE_DEBUG_ASSERT(allocator && bytes > 0);
         if (!Data || bytes > Bytes)
         {
-            Data = allocator->Reallocate(Data, bytes, pktalloc::Realloc::CopyExisting);
+            Data = allocator->Reallocate(Data, bytes, pktalloc::ReallocType::ZeroInitialized);
             if (!Data)
             {
                 Bytes = 0;
@@ -259,7 +271,7 @@ struct GrowingAlignedDataBuffer
     bool Initialize(pktalloc::Allocator* allocator, unsigned bytes)
     {
         SIAMESE_DEBUG_ASSERT(allocator && bytes > 0);
-        Data = allocator->Reallocate(Data, bytes, pktalloc::Realloc::Uninitialized);
+        Data = allocator->Reallocate(Data, bytes, pktalloc::ReallocType::Uninitialized);
         if (!Data)
         {
             Bytes = 0;
@@ -336,28 +348,6 @@ struct GrowingAlignedByteMatrix
 
 
 //------------------------------------------------------------------------------
-// OriginalPacket
-
-/// Original packet
-struct OriginalPacket
-{
-    /// Original packet data, prefixed with length field
-    GrowingAlignedDataBuffer Buffer;
-
-    /// Keep track of the column index for this packet
-    unsigned Column = 0;
-
-    /// Keep track of the number of bytes for header on the packet data
-    unsigned HeaderBytes = 0;
-
-
-    /// Write data to buffer with length prefix and initialize other members
-    /// Returns the number of bytes overhead, or 0 on out-of-memory error
-    unsigned Initialize(pktalloc::Allocator* allocator, const SiameseOriginalPacket& packet);
-};
-
-
-//------------------------------------------------------------------------------
 // Recovery Metadata
 
 /// Metadata header attached to each recovery packet
@@ -388,5 +378,6 @@ struct RecoveryMetadata
     */
 };
 
-
 } // namespace siamese
+
+#endif // SIAMESE_COMMON_H

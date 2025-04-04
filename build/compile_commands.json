@@ -1,0 +1,57 @@
+[
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++     -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -std=gnu++14 -o CMakeFiles/siamese.dir/siamese.cpp.o -c /workspaces/siamese/siamese.cpp",
+  "file": "/workspaces/siamese/siamese.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++     -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -std=gnu++14 -o CMakeFiles/siamese.dir/SiameseEncoder.cpp.o -c /workspaces/siamese/SiameseEncoder.cpp",
+  "file": "/workspaces/siamese/SiameseEncoder.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++     -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -std=gnu++14 -o CMakeFiles/siamese.dir/SiameseDecoder.cpp.o -c /workspaces/siamese/SiameseDecoder.cpp",
+  "file": "/workspaces/siamese/SiameseDecoder.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++     -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -std=gnu++14 -o CMakeFiles/siamese.dir/Logger.cpp.o -c /workspaces/siamese/Logger.cpp",
+  "file": "/workspaces/siamese/Logger.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++     -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -std=gnu++14 -o CMakeFiles/siamese.dir/logger.cpp.o -c /workspaces/siamese/logger.cpp",
+  "file": "/workspaces/siamese/logger.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++   -I/workspaces/siamese   -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -pthread -std=gnu++14 -o CMakeFiles/unit_test.dir/siamese.cpp.o -c /workspaces/siamese/siamese.cpp",
+  "file": "/workspaces/siamese/siamese.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++   -I/workspaces/siamese   -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -pthread -std=gnu++14 -o CMakeFiles/unit_test.dir/SiameseEncoder.cpp.o -c /workspaces/siamese/SiameseEncoder.cpp",
+  "file": "/workspaces/siamese/SiameseEncoder.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++   -I/workspaces/siamese   -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -pthread -std=gnu++14 -o CMakeFiles/unit_test.dir/SiameseDecoder.cpp.o -c /workspaces/siamese/SiameseDecoder.cpp",
+  "file": "/workspaces/siamese/SiameseDecoder.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++   -I/workspaces/siamese   -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -pthread -std=gnu++14 -o CMakeFiles/unit_test.dir/Logger.cpp.o -c /workspaces/siamese/Logger.cpp",
+  "file": "/workspaces/siamese/Logger.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++   -I/workspaces/siamese   -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -pthread -std=gnu++14 -o CMakeFiles/unit_test.dir/logger.cpp.o -c /workspaces/siamese/logger.cpp",
+  "file": "/workspaces/siamese/logger.cpp"
+},
+{
+  "directory": "/workspaces/siamese/build",
+  "command": "/usr/bin/clang++   -I/workspaces/siamese   -Wall -Wextra -pedantic -Wno-unused-local-typedefs -fPIC -g -O0 -march=native -fstack-protector   -DDEBUG -pthread -std=gnu++14 -o CMakeFiles/unit_test.dir/unit_test/main.cpp.o -c /workspaces/siamese/unit_test/main.cpp",
+  "file": "/workspaces/siamese/unit_test/main.cpp"
+}
+]

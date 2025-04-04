@@ -1,0 +1,26 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+../SiameseResult.h
+
+../siamese.h
+stdint.h
+-
+SiameseResult.h
+../SiameseResult.h
+
+/workspaces/siamese/unit_test/main.cpp
+iostream
+-
+chrono
+-
+cstring
+-
+siamese.h
+/workspaces/siamese/unit_test/siamese.h
+

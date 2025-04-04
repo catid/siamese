@@ -36,11 +36,17 @@ else()
     # Static library: -fPIC
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
 
-    # Gprof Profiling
-    #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pg")
+    # Gprof Profiling (optional)
+    # set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pg")
 
-    set(CMAKE_CXX_FLAGS_DEBUG "-g -O0 -march=native -fstack-protector")
-    set(CMAKE_CXX_FLAGS_RELEASE "-O3 -march=native")
+    # Architecture-specific flags
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64" OR CMAKE_SYSTEM_PROCESSOR MATCHES "arm64")
+        set(CMAKE_CXX_FLAGS_DEBUG "-g -O0 -march=armv8-a -fstack-protector")
+        set(CMAKE_CXX_FLAGS_RELEASE "-O3 -march=armv8-a")
+    else()
+        set(CMAKE_CXX_FLAGS_DEBUG "-g -O0 -march=native -fstack-protector")
+        set(CMAKE_CXX_FLAGS_RELEASE "-O3 -march=native")
+    endif()
 endif()
 
 #include_directories(include)
@@ -57,19 +63,13 @@ find_package(Threads REQUIRED)
 # Source Files
 
 set(INCLUDE_FILES
-    gf256.h
     Logger.h
-    PacketAllocator.h
-    SiameseCommon.h
-    SiameseDecoder.h
-    SiameseEncoder.h
-    siamese.h
-    SiameseSerializers.h
-    SiameseTools.h
 )
+
 set(SOURCE_FILES
     ${INCLUDE_FILES}
     gf256.cpp
+    gf256_arm64.s
     Logger.cpp
     PacketAllocator.cpp
     SiameseCommon.cpp
@@ -96,8 +96,26 @@ set(SOURCE_FILES
 
 # Application
 
-add_executable(unit_test ${SOURCE_FILES})
-target_link_libraries(unit_test
-    Threads::Threads
+set(SOURCES
+    siamese.cpp
+    SiameseEncoder.cpp
+    SiameseDecoder.cpp
+    Logger.cpp
+    logger.cpp
+    # Add other source files as needed
 )
+
+add_executable(unit_test
+    siamese.cpp
+    SiameseEncoder.cpp
+    SiameseDecoder.cpp
+    Logger.cpp
+    logger.cpp
+    unit_test/main.cpp
+)
+target_include_directories(unit_test PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries(unit_test Threads::Threads)
 install(TARGETS unit_test DESTINATION bin)
+
+# Ensure Logger.h is included in the build process
+add_library(siamese STATIC ${SOURCES})
