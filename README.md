@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> **Superseded by [Serval (`catid/serval`)](https://github.com/catid/serval).**
+>
+> Siamese has been replaced by [**Serval**](https://github.com/catid/serval) (Mode 2: `StreamEncoder` / `StreamDecoder`), a newer zero-delay causal sliding-window streaming erasure code with:
+> - **`O(log W)` sliding-window coding:** supports windows `W = 16..16,384` packets, 64-bit sequence numbers, arbitrary loss/redundancy rates, and mid-burst early causal recovery without stalling on unrelated erasures.
+> - **Higher throughput & lower tail latency:** runtime-dispatched SIMD across AVX-512+GFNI, AVX-512, AVX2+GFNI, AVX2, AVX-128, SSSE3, ARM64 NEON, and portable C++.
+> - **Modern, zero-dependency APIs:** C++20 and C99 libraries (`-fno-exceptions -fno-rtti`, zero hot-path allocations), plus optional Python, Rust, and Go bindings (alongside an exact-MDS Mode 1 block fountain in the same library).
+>
+> New projects should use [**Serval**](https://github.com/catid/serval). The original Siamese documentation is preserved below for existing users.
+
 # Siamese
 ## Fast and Portable Real-Time Streaming Erasure Correction Codes in C
 
