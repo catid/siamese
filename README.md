@@ -1,12 +1,9 @@
-> [!IMPORTANT]
-> **Superseded by [Serval (`catid/serval`)](https://github.com/catid/serval).**
+> [!NOTE]
+> **Related project: [Serval (`catid/serval`)](https://github.com/catid/serval)** — a newer C++20 erasure code that includes a zero-delay causal sliding-window streaming mode (Mode 2: `StreamEncoder` / `StreamDecoder`). Serval is competitive with Siamese and stronger in several regimes, though **not a blanket replacement in every case**:
+> - **Consider Serval** for large windows (`W = 4,096–16,384`), deep burst recovery (`E > 255` consecutive losses), stateless late-joining receivers without back-channel ACKs, 64-bit non-wrapping sequence IDs, or tiny-packet (`64–128 B`) VoIP/gaming using `StreamShortFrame`.
+> - **Stick with Siamese** for small-to-medium windows (`W <= 1,024`) with bursts `<= 255` where you want higher decode throughput, tighter MTU-packet emit p99 jitter, or smaller decoder RAM (`~2–6 MiB` vs. `~14–37 MiB`).
 >
-> Siamese has been replaced by [**Serval**](https://github.com/catid/serval) (Mode 2: `StreamEncoder` / `StreamDecoder`), a newer zero-delay causal sliding-window streaming erasure code with:
-> - **`O(log W)` sliding-window coding:** supports windows `W = 16..16,384` packets, 64-bit sequence numbers, arbitrary loss/redundancy rates, and mid-burst early causal recovery without stalling on unrelated erasures.
-> - **Higher throughput & lower tail latency:** runtime-dispatched SIMD across AVX-512+GFNI, AVX-512, AVX2+GFNI, AVX2, AVX-128, SSSE3, ARM64 NEON, and portable C++.
-> - **Modern, zero-dependency APIs:** C++20 and C99 libraries (`-fno-exceptions -fno-rtti`, zero hot-path allocations), plus optional Python, Rust, and Go bindings (alongside an exact-MDS Mode 1 block fountain in the same library).
->
-> New projects should use [**Serval**](https://github.com/catid/serval). The original Siamese documentation is preserved below for existing users.
+> See Serval's [README](https://github.com/catid/serval#readme) and [benchmarks](https://github.com/catid/serval/blob/main/BENCHMARKS.md) for side-by-side numbers.
 
 # Siamese
 ## Fast and Portable Real-Time Streaming Erasure Correction Codes in C
